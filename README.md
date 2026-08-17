@@ -1,5 +1,22 @@
-````md
 # Kaggle Cheat Sheet
+
+## Workflow
+
+### Download once
+kaggle competitions download -c titanic -p data
+unzip data/titanic.zip -d data
+
+### Train + generate submission
+python main.py
+
+### Submit
+kaggle competitions submit \
+  -c titanic \
+  -f submission.csv \
+  -m "RF v3 - new age features"
+
+### Check score
+kaggle competitions submissions -c titanic
 
 ## Download competition
 
@@ -53,10 +70,6 @@ edit locally
 Local PC = source of truth.
 Hendrix = temporary compute only.
 
-```
-```
-
-
 # How to use more workers/cpus
 ```
 srun -p cpu \
@@ -74,3 +87,4 @@ RandomForestClassifier(
     n_jobs=16,
 )
 ```
+
